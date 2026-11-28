@@ -1,10 +1,10 @@
 # ERGO — avaliação ergonômica, efetividade e fluxo de tarefas
 
-> **Base evoluída de desenvolvimento — consolidação técnica para o TCC em 26/11/2026.**
+> **Base evoluída de desenvolvimento — consolidação técnica para o TCC em 28/11/2026.**
 
 A primeira versão destinada ao ambiente de produção encontra-se em processo de homologação.
 
-Validação consolidada em 26/11/2026: 49 testes automatizados aprovados em 2,076 segundos no ambiente Windows, utilizando SQLite em memória. A suíte é compartilhada pelas duas frentes do projeto. Commit do código validado: `9f3b1f3`; commit do registro de validação: `e1e13b3`. Veja o [registro de validação final](docs/VALIDACAO_FINAL_TCC.md).
+Validação consolidada em 28/11/2026: 50 testes automatizados aprovados em 0,910 segundo, utilizando SQLite em memória. A suíte é compartilhada pelas frentes do projeto. Commit do código validado: `017edaa`. Veja o [registro de validação final](docs/VALIDACAO_FINAL_TCC.md).
 
 O ERGO é uma aplicação Django para gerenciamento de tarefas e acompanhamento da efetividade humana sob uma perspectiva ergonômica. A aplicação relaciona tarefas, papéis colaborativos, autoavaliações, avaliações de stakeholders e registros das dimensões Ambiente/Acesso, Cognição e Comportamento.
 

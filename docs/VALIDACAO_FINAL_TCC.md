@@ -1,4 +1,4 @@
-# Validação do ERGO — 26/11/2026
+# Validação do ERGO — 28/11/2026
 
 Este documento consolida os resultados da validação da base evoluída de desenvolvimento do ERGO. A primeira versão destinada ao ambiente de produção encontra-se em processo de homologação.
 
@@ -15,7 +15,10 @@ Resultados:
 - 26/11/2026: 49 testes aprovados.
 - Resultado após integração das alterações: Ran 49 tests in 2.076s / OK.
 - Banco de testes: SQLite em memória.
-- Commit do código consolidado validado: 9f3b1f3.
+- Commit validado em 26/11/2026: `9f3b1f3`.
+- 28/11/2026: 50 testes aprovados na base integrada.
+- Resultado final: Ran 50 tests in 0.910s / OK.
+- Commit final validado: `017edaa`.
 
 ## Verificações funcionais realizadas
 
@@ -38,6 +41,34 @@ Resultados:
 Em 26/11/2026, foram integradas a melhoria da listagem por executor, seu teste de regressão e a correção remota da migração 0009 de usuários e permissões.
 
 Após a integração, os 49 testes automatizados foram novamente aprovados e o código consolidado foi enviado ao GitHub.
+
+## Consolidação de 28/11/2026
+
+As correções analíticas do commit `46eb425` foram integradas
+às alterações remotas no commit `017edaa`.
+
+A suíte compartilhada foi executada em SQLite temporário,
+com 50 testes aprovados, incluindo a regressão do histograma.
+A validação não utilizou o banco MySQL operacional.
+
+## Comparação com a base original
+
+A base de referência ERGO_v1.zip já continha registros ABC,
+avaliações, dashboard estatístico, exportações CSV
+e geração de PDF pelo navegador.
+
+A evolução analítica acrescenta e amplia indicadores,
+visualizações, recomendações por regras, consultas JSON,
+checklist preventivo, divergências entre avaliações,
+sugestões administrativas, relatório PDF no servidor
+e exportação CSV pseudonimizada.
+
+A comparação demonstra diferenças funcionais entre as bases,
+mas não comprova isoladamente a autoria individual de cada
+implementação.
+
+A integração com equipamentos externos e a validação
+com sensores físicos não fazem parte do escopo do TCC analítico.
 
 ## Limitações da validação
 

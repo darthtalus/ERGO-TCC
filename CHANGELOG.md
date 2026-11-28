@@ -2,6 +2,18 @@
 
 Histórico das etapas de desenvolvimento do ERGO, sem atribuição de versões oficiais de produção.
 
+## Consolidação analítica do TCC - 28/11/2026
+
+- Correção da contagem de tarefas distintas no histograma.
+- Eliminação de recomendações duplicadas.
+- Inclusão de teste de regressão do histograma.
+- Exibição integral das recomendações no PDF.
+- Correção do título do gráfico de status das atribuições e da tradução PT-BR.
+- Preservação das alterações operacionais anteriores.
+- Aprovação dos 50 testes automatizados em 0,910 segundo.
+- Commit das correções: `46eb425`.
+- Commit integrado e validado: `017edaa`.
+
 ## Consolidação técnica do TCC — 26/11/2026
 
 - Associação individual entre executor e status na listagem.
