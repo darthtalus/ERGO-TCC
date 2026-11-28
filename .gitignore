@@ -119,3 +119,4 @@ coverage.xml
 *.cover
 .pytest_cache/
 test_db.py
+0009_migracao_corrigida_backup.txt

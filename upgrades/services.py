@@ -292,11 +292,18 @@ def build_recommendations(user, scope=None, limit=10, dashboard_data=None):
             status=Task.Status.DOING,
             task__difficulty__gte=4,
         )
-    for assignment in difficult_tasks.select_related('task')[:3]:
+
+    unique_tasks = (
+        difficult_tasks.order_by('task_id')
+        .values('task_id', 'task__name')
+        .distinct()[:3]
+    )
+
+    for task_data in unique_tasks:
         recommendations.append({
             'level': 'info',
             'title': _('High difficulty task in progress'),
-            'body': _('Task "%(task)s" has high difficulty. Consider a checklist, breaks, and stakeholder alignment before continuing.') % {'task': assignment.task.name},
+            'body': _('Task "%(task)s" has high difficulty. Consider a checklist, breaks, and stakeholder alignment before continuing.') % {'task': task_data['task__name']},
         })
 
     for reading in get_sensor_queryset(user, scope).order_by('-captured_at')[:3]:
@@ -436,7 +443,7 @@ def build_visualization_data(user, dashboard_data=None, heatmap_rows=None, scope
 
     difficulty_counts = {str(value): 0 for value in range(0, 6)}
     difficulty_counts['6+'] = 0
-    for item in visible_tasks.values('difficulty').annotate(total=Count('id')):
+    for item in visible_tasks.values('difficulty').annotate(total=Count('id', distinct=True)):
         difficulty = int(item['difficulty'] or 0)
         bucket = str(difficulty) if difficulty <= 5 else '6+'
         difficulty_counts[bucket] += item['total']

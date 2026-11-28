@@ -3544,8 +3544,8 @@ msgstr "Pontuação"
 msgid "Bar chart: ABC averages"
 msgstr "Gráfico de barras: médias ABC"
 
-msgid "Pie chart: task status distribution"
-msgstr "Gráfico de pizza: distribuição de status das tarefas"
+msgid "Pie chart: assignment status distribution"
+msgstr "Gráfico de pizza: distribuição de status das atribuições"
 
 msgid "Bar chart: effectiveness by weekday"
 msgstr "Gráfico de barras: efetividade por dia da semana"

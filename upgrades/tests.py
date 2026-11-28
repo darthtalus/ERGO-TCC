@@ -25,6 +25,7 @@ from .models import (
 )
 from .services import (
     SCOPE_ORGANIZATION,
+    build_visualization_data,
     compute_dashboard,
     create_task_from_template,
     generate_due_recurring_tasks,
@@ -210,6 +211,18 @@ class DashboardWorkflowTests(UpgradeBaseTestCase):
         dashboard = compute_dashboard(self.admin, scope=SCOPE_ORGANIZATION)
         self.assertEqual(len(dashboard['daily_rows']), 1)
         self.assertEqual(dashboard['daily_rows'][0]['effectiveness'], 3)
+    def test_histogram_counts_distinct_tasks(self):
+        """Verifica se uma tarefa com vários participantes é contada apenas uma vez."""
+
+        charts = build_visualization_data(
+            self.owner,
+            scope='personal',
+        )
+
+        histogram = charts['difficulty_histogram']
+
+        self.assertEqual(histogram['values'][3], 1)
+        self.assertEqual(sum(histogram['values']), 1)
 
 
 class TemplateAndRecurringTests(UpgradeBaseTestCase):

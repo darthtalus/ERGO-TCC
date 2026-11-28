@@ -4,7 +4,7 @@ import secrets
 from io import BytesIO
 from pathlib import Path
 from statistics import mean
-
+from textwrap import fill
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -573,9 +573,17 @@ def report_pdf(request):
         y -= 0.02
         fig.text(0.08, y, str(_('Recommendations')), fontsize=14, weight='bold')
         y -= 0.035
+
         for recommendation in recommendations:
-            fig.text(0.10, y, f"- {recommendation['title']}: {recommendation['body'][:115]}", fontsize=9, wrap=True)
-            y -= 0.055
+
+            full_text = f"- {recommendation['title']}: {recommendation['body']}"
+
+            wrapped_text = fill(full_text, width=95)
+
+            fig.text(0.10, y, wrapped_text, fontsize=9, va='top')
+
+            line_count = len(wrapped_text.splitlines())
+            y -= max(0.055, 0.018 * line_count + 0.012)
 
         y -= 0.01
         fig.text(0.08, y, str(_('Relevant divergences')), fontsize=14, weight='bold')
@@ -628,7 +636,7 @@ def report_pdf(request):
         if any(status['values']):
             fig = plt.figure(figsize=(8.27, 5))
             plt.pie(status['values'], labels=status['labels'], autopct='%1.0f%%')
-            plt.title(str(_('Pie chart: task status distribution')))
+            plt.title(str(_('Pie chart: assignment status distribution')))
             pdf.savefig(fig, bbox_inches='tight')
             plt.close(fig)
 
